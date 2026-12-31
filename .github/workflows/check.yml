@@ -1,0 +1,16 @@
+name: Is the site up?
+on:
+  schedule:
+    # In UTC. That is 6:07 AM and 3:37 PM in India, January only.
+    - cron: "7 10 * 1 *"
+    - cron: "37 0 * 1 *"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash check.sh
